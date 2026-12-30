@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Home Base</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Keegan's home base. Locked.">
+<meta name="theme-color" content="#d9ae82"><meta name="apple-mobile-web-app-title" content="Home Base">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/app-180.png"><link rel="icon" href="icons/app-32.png">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=3"></head>
+<body>
+<header id="park" aria-label="Your ballpark">
+  <div class="sky"><i id="sun"></i><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i><div id="wx" aria-hidden="true"></div></div>
+  <svg class="trees" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V46q26 -29 53 0q22 -32 44 0q34 -24 68 0q22 -22 43 0q20 -32 39 0q36 -29 73 0q20 -27 41 0q36 -37 71 0q30 -28 61 0q24 -23 49 0q27 -26 54 0q20 -40 39 0q27 -28 54 0q25 -25 50 0q28 -29 57 0q30 -22 61 0q30 -41 59 0q31 -36 62 0q26 -25 53 0q26 -35 53 0q28 -22 55 0q30 -29 61 0V90z"/></svg>
+  <i class="pole l"><b></b></i><i class="pole r"><b></b></i>
+  <div class="hi"><p id="date"></p><h1 id="hello">Home Base</h1><p id="line"></p><div class="hb" id="hb" hidden><button class="btn solid" id="one">Give me one thing</button><button class="btn" id="quick">Add or find</button></div></div>
+  <div id="board" hidden></div>
+  <nav id="wall" aria-label="Open a top app"></nav><div class="grass"></div><i id="ball" aria-hidden="true"></i>
+</header>
+<main id="lock"><form id="lf"><h2>Unlock your home base</h2><p>Type the unlock code from Claude. You only do this once on each device.</p><label for="code">Unlock code</label><input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="btn solid">Unlock</button><p id="lmsg" role="status"></p></form></main>
+<nav id="tabs" hidden><a href="#today">Today</a><a href="#apps">Apps</a><button id="plus" aria-label="Add or find anything">+</button><a href="#month">Month</a><a href="#checkups">Checkups</a></nav>
+<main id="app" hidden></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="app.js?v=3" type="module"></script></body></html>
