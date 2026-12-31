@@ -79,3 +79,6 @@ body:not([data-v=today]) .hi{padding-block:22px 18px}
 .hb .btn:not(.solid){background:#fff0d9b8}.night .hb .btn:not(.solid){background:#2b1b1759}
 @media(max-width:1080px) and (min-width:721px){.pole{display:none}}
 @media(max-width:720px){.pole.r{right:22px}#today-g{display:flex;flex-direction:column}#today-g .col{display:contents}#today-g .k{order:var(--o,20)}#today-g .k{width:100%}#sun{width:66px;height:66px}}
+/* skills */
+.sk{display:flex;flex-direction:column;gap:10px;align-self:stretch}.sk>p{flex:1}.sk .rw{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.pin{background:none;border:0;width:44px;height:44px;margin:-6px -10px -6px 0;font-size:25px;line-height:1;flex:none}.skt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.5 Gab,system-ui,sans-serif;background:#fff5e2;border-radius:14px;padding:16px}
+@media(max-width:720px){#tabs a{padding:0 7px}.sk .rw .btn{flex:1}}@media(max-width:374px){#tabs a{padding:0 4px;font-size:15px}#plus{width:48px;height:48px}}

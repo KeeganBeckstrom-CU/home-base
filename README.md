@@ -7,6 +7,7 @@ The page is public but its contents are locked. It opens with an unlock code, on
 - `index.html`, `style.css`, `app.js`: the site. Plain files, no build step. After a change, raise `?v=` in `index.html`.
 - `data/stats.json`: edit counts from public repos, refreshed by the "Count edits" action.
 - `data/*.lock.json`: locked. `base` is the apps, goals and ideas. `audit` is the checkup. `cal` is the calendar.
+- `data/skills.lock.json`: locked. The Skills tab: a copy of Keegan's own Claude skills, `[{id, n: name, w: when to use, x: full SKILL.md, files: extra files that can't be pasted}]`. Skills he adds himself on the page save with his notes, not here.
 - `keys/`: the public key locks files. The private key is wrapped with the unlock code, which is not stored here.
 - `tools/lock.py` locks a file. `tools/scan.py` tests every app. `tools/CHECKUP.md` and `tools/EVENING.md` are the steps for the scheduled jobs.
 
