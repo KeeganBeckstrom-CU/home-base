@@ -1,5 +1,5 @@
 /* Home Base. Everything private arrives locked (data/*.lock.json) and opens only on a device that has the unlock code. */
-import library from './library.js?v=1';
+import library from './library.js?v=2';
 const $=i=>document.getElementById(i),root=document.documentElement;
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(v==null)continue;if(n==='on')for(const[x,f]of Object.entries(v))e.addEventListener(x,f);else if(n==='css')e.style.cssText=v;else if(n in e&&n!=='list'&&n!=='form')e[n]=v;else e.setAttribute(n,v)}e.append(...k.flat(9).filter(x=>x!=null&&x!==false&&x!==''));return e};
 const btn=(t,f,c='',o={})=>el('button',{type:'button',className:'btn '+c,textContent:t,on:{click:f},...o});
