@@ -8,6 +8,8 @@ The page is public but its contents are locked. It opens with an unlock code, on
 - `data/stats.json`: edit counts from public repos, refreshed by the "Count edits" action.
 - `data/*.lock.json`: locked. `base` is the apps, goals and ideas. `audit` is the checkup. `cal` is the calendar.
 - `data/skills.lock.json`: locked. The Skills tab: a copy of Keegan's own Claude skills, `[{id, n: name, w: when to use, x: full SKILL.md, files: extra files that can't be pasted}]`. Skills he adds himself on the page save with his notes, not here.
+- `library.js`, `library.css`, `fonts/`: the library inside the Skills tab: animations with working demos, fonts, design rules and tools. General reference, so it isn't locked. To add one, add a row to `LM`, `LF`, `LW` or `LT` (an animation also needs a demo in `LD`).
+- `data/learned.lock.json`: locked. Skills made from videos, and the video list: `{skills: [same shape as skills.lock.json], videos: [{n, by, w: what it teaches, l: link, c: caution, go: [button, tab, card id]}]}`. Kept apart from `skills.lock.json` so a refresh of one can't wipe the other. It can't be read back without the unlock code, so for a new batch lock a second file and load it in `app.js`.
 - `keys/`: the public key locks files. The private key is wrapped with the unlock code, which is not stored here.
 - `tools/lock.py` locks a file. `tools/scan.py` tests every app. `tools/CHECKUP.md` and `tools/EVENING.md` are the steps for the scheduled jobs.
 
