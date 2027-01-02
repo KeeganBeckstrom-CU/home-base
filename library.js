@@ -1,7 +1,7 @@
 /* The library inside the Skills tab: native feel, animations you can play, fonts you can try, design rules and tools.
    Public reference material only. Skills and the video list stay locked in data/learned.lock.json. */
 import fresh from './review.js?v=1';
-export default ({$,el,btn,N,calm,grab,get,put,draw,videos,revSk=()=>[],copySk,skRead})=>{
+export default ({fixes,$,el,btn,N,calm,grab,get,put,draw,videos,revSk=()=>[],copySk,skRead})=>{
 /* ideas in the Review tab: R holds the answers, live() is everything original plus what was kept */
 const NEW=fresh({calm}),R=()=>get('rev',{}),live=t=>x=>!x.r||R()[t+':'+x.id]==='keep';
 const LG={btn:['Buttons and switches','navy'],load:['Loading and waiting','plum'],menu:['Menus and panels','grass'],move:['Moving things around','clay'],photo:['Photos and pages','ink'],num:['Numbers and alerts','rust']};
@@ -89,10 +89,10 @@ const LT=[
 /* ---------- views ---------- */
 LM.push(...NEW.m);LW.push(...NEW.w);
 let LV='skills';try{LV=sessionStorage.hbLib||LV}catch{}
-const LTABS={skills:'Skills',review:'Review',native:'Native feel',motion:'Animations',fonts:'Fonts',words:'Design rules',tools:'Tools',videos:'Videos'};
+const LTABS={skills:'Skills',fixes:'Fix list',review:'Review',native:'Native feel',motion:'Animations',fonts:'Fonts',words:'Design rules',tools:'Tools',videos:'Videos'};
 const libGo=(v,id)=>{LV=v;try{sessionStorage.hbLib=v}catch{}draw();requestAnimationFrame(()=>{const t=id?$(id):$('libbar');t?.scrollIntoView({block:id?'center':'start',behavior:calm?'auto':'smooth'});if(id&&t){t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),1800)}})};
 const lc=t=>/^[A-Z][A-Z]/.test(t)?t:t[0].toLowerCase()+t.slice(1);
-const libBar=()=>el('nav',{id:'libbar',className:'chips',ariaLabel:'Parts of the library'},Object.entries(LTABS).map(([k,t])=>el('button',{type:'button',ariaPressed:String(LV===k),textContent:t+(k==='review'&&left().length?' '+left().length:''),on:{click:()=>{LV=k;try{sessionStorage.hbLib=k}catch{}draw();document.querySelector('#libbar [aria-pressed=true]')?.focus({preventScroll:true})}}})));
+const libBar=()=>el('nav',{id:'libbar',className:'chips',ariaLabel:'Parts of the library'},Object.entries(LTABS).map(([k,t])=>el('button',{type:'button',ariaPressed:String(LV===k),'data-k':k,textContent:t+(k==='review'&&left().length?' '+left().length:k==='fixes'&&fixes.must()?' '+fixes.must():''),on:{click:()=>{LV=k;try{sessionStorage.hbLib=k}catch{}draw();document.querySelector('#libbar [aria-pressed=true]')?.focus({preventScroll:true})}}})));
 
 /* picks: choose a few things, copy them as one prompt */
 const picks=()=>get('mix',[]),libItem=k=>{const[t,...r]=k.split(':'),i=r.join(':');if(t==='m')return LM.find(x=>x.id===i);if(t==='w')return LW.find(x=>x.id===i);if(t==='n')return LN.find(x=>x.id===i);for(const m of LF)for(const f of m.f)if(f.n===i)return{n:f.n,a:fontAsk(f,m)}};
@@ -228,5 +228,5 @@ badge(s){s.innerHTML='<button type="button" class="dbad" aria-label="Get a notif
 
 Object.assign(LD,NEW.demos);
 const spot=(t,x,v)=>live(t)(x)?v:'review',seen=t=>x=>R()[t+':'+x.id]!=='skip';
-const find=l=>[...LM.filter(seen('m')).map(x=>({t:'Animation: '+x.n,k:x.n+' '+x.w+' '+x.u,go:()=>libGo(spot('m',x,'motion'),'m-'+x.id)})),...LF.flatMap(m=>m.f.map(f=>({t:'Font: '+f.n,k:f.n+' font '+m.n,go:()=>libGo('fonts','f-'+f.n.replace(/\W/g,''))}))),...LW.filter(seen('w')).map(x=>({t:'Design rule: '+x.n,k:x.n+' '+x.w,go:()=>libGo(spot('w',x,'words'),'w-'+x.id)})),...LN.filter(seen('n')).map(x=>({t:'Native feel: '+x.n,k:'native '+x.n+' '+x.w+' '+x.c,go:()=>libGo(spot('n',x,'native'),'n-'+x.id)})),...LT.map(x=>({t:'Tool: '+x.n,k:x.n+' '+x.w,go:()=>libGo('tools','t-'+x.n.replace(/\W/g,''))}))].filter(x=>x.k.toLowerCase().includes(l));
-return{bar:libBar,find,at:()=>LV,view:{review:vReview,native:vNative,motion:vMotion,fonts:vFonts,words:vWords,tools:vTools,videos:vVideos},data:{LM,LG,LF,LW,LT,LN,fontAsk,lc}}};
+const find=l=>[...LM.filter(seen('m')).map(x=>({t:'Animation: '+x.n,k:x.n+' '+x.w+' '+x.u,go:()=>libGo(spot('m',x,'motion'),'m-'+x.id)})),...LF.flatMap(m=>m.f.map(f=>({t:'Font: '+f.n,k:f.n+' font '+m.n,go:()=>libGo('fonts','f-'+f.n.replace(/\W/g,''))}))),...LW.filter(seen('w')).map(x=>({t:'Design rule: '+x.n,k:x.n+' '+x.w,go:()=>libGo(spot('w',x,'words'),'w-'+x.id)})),...LN.filter(seen('n')).map(x=>({t:'Native feel: '+x.n,k:'native '+x.n+' '+x.w+' '+x.c,go:()=>libGo(spot('n',x,'native'),'n-'+x.id)})),...LT.map(x=>({t:'Tool: '+x.n,k:x.n+' '+x.w,go:()=>libGo('tools','t-'+x.n.replace(/\W/g,''))}))].filter(x=>x.k.toLowerCase().includes(l)).concat(fixes.find(l,id=>libGo('fixes',id)));
+return{bar:libBar,find,at:()=>LV,view:{fixes:fixes.view,review:vReview,native:vNative,motion:vMotion,fonts:vFonts,words:vWords,tools:vTools,videos:vVideos},data:{LM,LG,LF,LW,LT,LN,fontAsk,lc}}};
